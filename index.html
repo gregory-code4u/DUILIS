@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<title>D-U&amp;I-LIS — synth</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="D-U&I-LIS — экспериментальный синтезатор на стемах кендрика ламар «u» и «i». спираль из десяти линий: нажмите линию, зажмите сегмент, соберите песню.">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#c6c6c6" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" href="assets/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="D-U&I-LIS">
+<meta property="og:type" content="website">
+<meta property="og:title" content="D-U&I-LIS — экспериментальный синтезатор">
+<meta property="og:description" content="спираль из десяти линий — десять партий двух песен кендрика ламар «u» и «i». нажмите линию, зажмите сегмент, соберите песню.">
+<meta property="og:image" content="https://gregory-code4u.github.io/D-U-I-LIS/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="D-U&I-LIS — экспериментальный синтезатор">
+<meta name="twitter:description" content="спираль из десяти линий — десять партий двух песен кендрика ламар «u» и «i».">
+<meta name="twitter:image" content="https://gregory-code4u.github.io/D-U-I-LIS/assets/og.png">
+<link rel="stylesheet" href="css/style.css?v=20261230z6">
+</head>
+<body>
+<div id="warn" role="alert">
+  <div class="warnBox">
+    <p class="warnTitle">Предупреждение о&nbsp;светочувствительности и&nbsp;звуке</p>
+    <p>Этот сайт содержит быструю анимацию, световые вспышки и&nbsp;резкие звуковые сигналы. Пожалуйста, убавьте громкость и&nbsp;при необходимости снизьте яркость экрана, если вы&nbsp;чувствительны к&nbsp;мигающему свету.</p>
+    <p class="warnFoot">Нажимая кнопку &laquo;Начать&raquo; далее, вы&nbsp;подтверждаете, что ознакомлены с&nbsp;данным предупреждением.</p>
+  </div>
+</div>
+<div id="loader" data-theme="dark">
+  <div id="ldSway"><svg id="ldWorld" aria-hidden="true"></svg><svg id="ldFlat" aria-hidden="true"></svg></div>
+  <div id="ldVign"></div>
+  <svg id="ldGhosts" aria-hidden="true"></svg>
+  <button id="ldGo" type="button" aria-label="начать">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <path class="ldRing" d="M156 170.4A90 90 0 0 1 40.4 32.6" pathLength="1"/>
+      <circle class="ldPad" cx="100" cy="100" r="64"/>
+      <text class="ldWord" x="100" y="100" text-anchor="middle" dominant-baseline="central">начать</text>
+    </svg>
+  </button>
+</div>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" aria-label="synth">
+  <g id="scene">
+    <g id="dim">
+      <g id="labels"></g>
+      <g id="rings"></g>
+    </g>
+    <g id="axis"><line x1="0" y1="-2600" x2="0" y2="2600"/></g>
+    <g id="spiral"></g>
+    <g id="outer"></g>
+    <g id="cross"><line x1="-2400" y1="0" x2="2400" y2="0"/></g>
+    <g id="moth" role="button" tabindex="0">
+      <circle r="34" fill="transparent"/>
+      <image id="mothD" href="assets/moth-dark.png" x="-40" y="-40" width="80" height="80"/>
+      <image id="mothL" href="assets/moth-light.png" x="-40" y="-40" width="80" height="80"/>
+    </g>
+    <circle id="cdot" r="4.5"/>
+  </g>
+</svg>
+
+<div id="vign"></div>
+
+<div class="bar top">
+  <div class="row">
+    <span class="c">©2026</span>
+    <span class="mn">D-U&amp;I-LIS</span><span class="logo"><img class="lgu" src="assets/logo-u.png" alt="u"><span class="amp">&amp;</span><img class="lgi" src="assets/logo-i.png" alt="i"></span>
+    <span class="tag">экспериментальный синтезатор на стемах кендрика ламар «u» и «i».</span>
+  </div>
+  <div class="info" id="info" role="button" tabindex="0">инфо</div>
+</div>
+
+<section id="meta" class="meta">
+  <b id="mName"></b>
+  <div class="r"><i>артист</i><span id="mCity"></span></div>
+  <div class="r"><i>вариации</i><span id="mAddr"></span></div>
+  <div class="r gap"><i>режим</i><span id="mBuilt"></span></div>
+</section>
+
+<section id="desc"></section>
+
+<div id="hint"></div>
+
+<div id="letters">
+  <div class="letbox" id="boxU"><img id="letU" src="assets/let-u.png" alt="u" role="button" tabindex="0"><div id="amp" role="button" tabindex="0" aria-label="пауза">&amp;</div></div>
+  <div class="letbox" id="boxI"><img id="letI" src="assets/let-i.png" alt="i" role="button" tabindex="0"></div>
+</div>
+
+<script>
+  /* stems are kept on the device after the first visit (https or localhost only) */
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+<div id="tip" role="tooltip"></div>
+<script src="js/assets.js?v=20261230z6"></script>
+<script src="js/synth.js?v=20261230z6"></script>
+<script src="js/main.js?v=20261230z6"></script>
+<script src="js/loader.js?v=20261230z6"></script>
+</body>
+</html>

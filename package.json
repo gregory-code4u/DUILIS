@@ -1,0 +1,8 @@
+{
+  "name": "web-synth",
+  "private": true,
+  "scripts": {
+    "dev": "node server.js",
+    "gen-assets": "node tools/gen-assets.mjs"
+  }
+}
